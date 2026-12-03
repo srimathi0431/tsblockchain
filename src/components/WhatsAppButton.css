@@ -1,0 +1,76 @@
+/* =====================================
+   WHATSAPP FLOATING BUTTON
+===================================== */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(37, 211, 102, 0.4),
+    0 8px 40px rgba(37, 211, 102, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  text-decoration: none;
+  animation: whatsappPulse 2s infinite;
+}
+
+.whatsapp-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 
+    0 6px 25px rgba(37, 211, 102, 0.5),
+    0 12px 50px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-float:active {
+  transform: scale(0.95);
+}
+
+/* Pulse Animation */
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 
+      0 4px 20px rgba(37, 211, 102, 0.4),
+      0 8px 40px rgba(37, 211, 102, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 4px 20px rgba(37, 211, 102, 0.6),
+      0 8px 40px rgba(37, 211, 102, 0.5),
+      0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 
+      0 4px 20px rgba(37, 211, 102, 0.4),
+      0 8px 40px rgba(37, 211, 102, 0.3);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .whatsapp-icon {
+    width: 30px;
+    height: 30px;
+  }
+}

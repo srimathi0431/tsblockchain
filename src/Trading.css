@@ -1,0 +1,875 @@
+/* =====================================
+   TRADING SECTION
+===================================== */
+
+.trading-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 4% 100px;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(255, 185, 0, 0.05), transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 160, 0, 0.04), transparent 50%),
+    #000000;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.trading-section.in-home {
+  padding: 60px 4% 80px;
+  min-height: auto;
+}
+
+.trading-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.trading-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.trading-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 21px;
+  border: 1px solid #ffc400;
+  border-radius: 40px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 196, 0, 0.1),
+    rgba(0, 0, 0, 0.7)
+  );
+  box-shadow:
+    0 0 15px rgba(255, 196, 0, 0.15),
+    inset 0 0 10px rgba(255, 196, 0, 0.05);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  color: #ffc400;
+}
+
+.trading-heading h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(27px, 3.8vw, 41px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+}
+
+.trading-heading h1 span {
+  color: #ffc400;
+  background: linear-gradient(
+    90deg,
+    #ffca05,
+    #ffad00,
+    #ffe16a
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.trading-heading > p {
+  margin: 15px 0 0;
+  color: #d0d0d0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.heading-underline {
+  width: 85px;
+  height: 4px;
+  margin: 25px auto 0;
+  background: #ffc400;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #ffc400;
+}
+
+/* =====================================
+   TRADING TABLE
+===================================== */
+
+.trading-table-wrapper {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  background: 
+    linear-gradient(135deg, rgba(255, 196, 0, 0.08), rgba(0, 0, 0, 0.9)),
+    rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid #ffc400;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 20px rgba(255, 196, 0, 0.1),
+    0 0 50px rgba(255, 196, 0, 0.15);
+}
+
+.trading-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: inherit;
+}
+
+/* Table Header */
+.trading-table thead {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 196, 0, 0.15),
+    rgba(255, 196, 0, 0.05)
+  );
+  border-bottom: 2px solid #ffc400;
+}
+
+.trading-table th {
+  padding: 14px 17px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffc400;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+/* Table Body */
+.trading-table tbody tr {
+  border-bottom: 1px solid rgba(255, 196, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.trading-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.trading-table tbody tr:hover {
+  background: rgba(255, 196, 0, 0.08);
+  transform: scale(1.01);
+}
+
+.trading-table td {
+  padding: 14px 17px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Pair Cell */
+.pair-cell {
+  font-weight: 600;
+}
+
+.pair-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pair-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pair-quote {
+  font-size: 10px;
+  font-weight: 500;
+  color: #a0a0a0;
+}
+
+/* Price Cell */
+.price-cell {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffc400;
+}
+
+/* Change Cell */
+.change-cell {
+  font-weight: 700;
+}
+
+.change-cell.positive {
+  color: #00ff88;
+}
+
+.change-cell.negative {
+  color: #ff4444;
+}
+
+.change-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hide on Mobile */
+.hide-mobile {
+  display: table-cell;
+}
+
+/* =====================================
+   PROFIT/LOSS CALCULATOR
+===================================== */
+
+.calculator-section {
+  margin-top: 60px;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.calculator-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.calculator-heading h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+  font-style: italic;
+  color: #ffffff;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.calculator-heading h2 span {
+  color: #ffc400;
+  font-size: 1.1em;
+}
+
+.calculator-heading p {
+  color: #d0d0d0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.calculator-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Left Side - Form */
+.calculator-form {
+  background: 
+    linear-gradient(135deg, rgba(255, 196, 0, 0.08), rgba(0, 0, 0, 0.9)),
+    rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffc400;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 15px rgba(255, 196, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  color: #ffc400;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.coin-select,
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1.5px solid rgba(255, 196, 0, 0.3);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.coin-select:focus,
+.form-input:focus {
+  border-color: #ffc400;
+  box-shadow: 0 0 12px rgba(255, 196, 0, 0.3);
+}
+
+.coin-select option {
+  background: #000000;
+  color: #ffffff;
+  padding: 8px;
+}
+
+.current-price-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 196, 0, 0.1);
+  border: 1.5px solid #ffc400;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.current-price-info span {
+  color: #d0d0d0;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.current-price-info strong {
+  color: #ffc400;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.calc-button {
+  flex: 1;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.calc-button.primary {
+  background: linear-gradient(135deg, #ffc400, #ffad00);
+  color: #000000;
+  box-shadow: 0 4px 15px rgba(255, 196, 0, 0.3);
+}
+
+.calc-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 196, 0, 0.5);
+}
+
+.calc-button.secondary {
+  background: rgba(255, 196, 0, 0.1);
+  color: #ffc400;
+  border: 1.5px solid #ffc400;
+}
+
+.calc-button.secondary:hover {
+  background: rgba(255, 196, 0, 0.2);
+}
+
+/* Right Side - Results */
+.calculator-results {
+  background: 
+    linear-gradient(135deg, rgba(255, 196, 0, 0.08), rgba(0, 0, 0, 0.9)),
+    rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffc400;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 15px rgba(255, 196, 0, 0.1);
+}
+
+.result-card.highlight {
+  background: linear-gradient(135deg, rgba(255, 196, 0, 0.15), rgba(0, 0, 0, 0.8));
+  border: 2px solid #ffc400;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(255, 196, 0, 0.2);
+}
+
+.result-card.highlight.expected {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 0, 0, 0.8));
+  border: 2px solid #00ff88;
+  box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+}
+
+.target-info {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 196, 0, 0.1);
+  border-radius: 6px;
+  color: #ffc400;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.result-label {
+  display: block;
+  color: #d0d0d0;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.result-value {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.result-value.profit {
+  color: #00ff88;
+  text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+
+.result-value.loss {
+  color: #ff4444;
+  text-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+}
+
+.result-percent {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.result-percent.profit {
+  color: #00ff88;
+}
+
+.result-percent.loss {
+  color: #ff4444;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.result-item {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 196, 0, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.result-item span {
+  color: #a0a0a0;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.result-item strong {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-item strong.profit {
+  color: #00ff88;
+}
+
+.result-item strong.loss {
+  color: #ff4444;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.empty-state p {
+  color: #a0a0a0;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 350px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+  .trading-section {
+    padding: 60px 3% 80px;
+  }
+
+  .trading-section.in-home {
+    padding: 50px 3% 60px;
+  }
+
+  .trading-heading h1 {
+    font-size: 42px;
+  }
+
+  .trading-heading > p {
+    font-size: 18px;
+  }
+
+  .trading-table th,
+  .trading-table td {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+
+  .pair-name {
+    font-size: 16px;
+  }
+
+  .price-cell {
+    font-size: 16px;
+  }
+
+  /* Calculator Tablet */
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .calculator-form,
+  .calculator-results {
+    padding: 30px;
+  }
+}
+
+/* =====================================
+   MOBILE - 50% SMALLER
+===================================== */
+
+@media (max-width: 768px) {
+  .trading-section {
+    min-height: auto;
+    padding: 30px 16px 40px;
+  }
+
+  .trading-section.in-home {
+    padding: 30px 16px 40px;
+  }
+
+  .trading-heading {
+    margin-bottom: 25px;
+  }
+
+  .trading-label {
+    padding: 5px 14px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .trading-heading h1 {
+    margin: 12px 0 8px;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+  }
+
+  .trading-heading > p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .heading-underline {
+    width: 50px;
+    height: 2px;
+    margin-top: 15px;
+  }
+
+  /* Mobile Table - 50% Smaller */
+  .trading-table-wrapper {
+    border-radius: 12px;
+    border-width: 1.5px;
+  }
+
+  .trading-table th {
+    padding: 10px 8px;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .trading-table td {
+    padding: 12px 8px;
+    font-size: 10px;
+  }
+
+  .pair-name {
+    font-size: 11px;
+  }
+
+  .pair-quote {
+    font-size: 8px;
+  }
+
+  .price-cell {
+    font-size: 11px;
+  }
+
+  .change-wrapper {
+    gap: 3px;
+  }
+
+  .change-wrapper svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Hide extra columns on mobile */
+  .hide-mobile {
+    display: none;
+  }
+
+  /* Calculator Mobile - 70% Reduced */
+  .calculator-section {
+    margin-top: 20px;
+  }
+
+  .calculator-heading {
+    margin-bottom: 12px;
+  }
+
+  .calculator-heading h2 {
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .calculator-heading p {
+    font-size: 8px;
+  }
+
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .calculator-form,
+  .calculator-results {
+    padding: 12px;
+    border-radius: 8px;
+    border-width: 1px;
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+
+  .form-group label {
+    font-size: 7px;
+    margin-bottom: 4px;
+  }
+
+  .coin-select,
+  .form-input {
+    padding: 6px 8px;
+    font-size: 9px;
+    border-radius: 5px;
+  }
+
+  .current-price-info {
+    padding: 6px 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+
+  .current-price-info span {
+    font-size: 7px;
+  }
+
+  .current-price-info strong {
+    font-size: 9px;
+  }
+
+  .form-buttons {
+    gap: 6px;
+  }
+
+  .calc-button {
+    padding: 6px 10px;
+    font-size: 8px;
+    border-radius: 5px;
+  }
+
+  .result-card.highlight {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .result-label {
+    font-size: 7px;
+    margin-bottom: 4px;
+  }
+
+  .result-value {
+    font-size: 16px;
+    margin: 4px 0;
+  }
+
+  .result-percent {
+    font-size: 10px;
+  }
+
+  .target-info {
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 7px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .result-item {
+    padding: 6px;
+    border-radius: 5px;
+    gap: 3px;
+  }
+
+  .result-item span {
+    font-size: 6px;
+  }
+
+  .result-item strong {
+    font-size: 9px;
+  }
+
+  .empty-state {
+    min-height: 160px;
+  }
+
+  .empty-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .empty-state h3 {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .empty-state p {
+    font-size: 8px;
+    line-height: 1.3;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .trading-heading h1 {
+    font-size: 20px;
+  }
+
+  .trading-heading > p {
+    font-size: 11px;
+  }
+
+  .trading-table th {
+    padding: 8px 6px;
+    font-size: 8px;
+  }
+
+  .trading-table td {
+    padding: 10px 6px;
+    font-size: 9px;
+  }
+
+  .pair-name {
+    font-size: 10px;
+  }
+
+  .price-cell {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}

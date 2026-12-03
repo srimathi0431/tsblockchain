@@ -1,0 +1,1488 @@
+/* =====================================
+   TECHNEYSOFT BLOCKCHAIN VISUALIZATION
+   Based on Reference Design
+===================================== */
+
+.blockchain-scene {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 450px;
+  margin: 0 auto;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+/* BACKGROUND GLOW */
+.scene-bg-glow {
+  position: absolute;
+  width: 70%;
+  height: 60%;
+  top: 20%;
+  left: 15%;
+  background: radial-gradient(ellipse at center, rgba(255, 212, 0, 0.15), transparent 70%);
+  filter: blur(60px);
+  animation: bgPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bgPulse {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* FLOATING PARTICLES */
+.scene-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffd400;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffd400, 0 0 20px rgba(255, 212, 0, 0.5);
+  animation: particleFloat 5s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: translateY(0) scale(0.5);
+  }
+  50% { 
+    opacity: 1;
+    transform: translateY(-20px) scale(1.2);
+  }
+}
+
+/* CONNECTION NETWORK */
+.connection-network {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: networkRotate 60s linear infinite;
+}
+
+@keyframes networkRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* GLASS CUBE STRUCTURE */
+.glass-cube {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: cubeFloat 6s ease-in-out infinite;
+  z-index: 10;
+}
+
+.glass-cube.small {
+  width: 70px;
+  height: 70px;
+}
+
+.cube-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: cubeRotate 20s linear infinite;
+}
+
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid #ffd400;
+  box-shadow: 
+    0 0 20px rgba(255, 212, 0, 0.5),
+    inset 0 0 20px rgba(255, 212, 0, 0.1);
+  backdrop-filter: none;
+  overflow: hidden;
+  backface-visibility: visible;
+  box-sizing: border-box;
+  font-weight: 900;
+  opacity: 1;
+}
+
+/* Proper closed cube geometry for surrounding cubes (70px) */
+.cube-front {
+  transform: rotateY(0deg) translateZ(35px);
+}
+
+.cube-back {
+  transform: rotateY(180deg) translateZ(35px);
+}
+
+.cube-right {
+  transform: rotateY(90deg) translateZ(35px);
+}
+
+.cube-left {
+  transform: rotateY(-90deg) translateZ(35px);
+}
+
+.cube-top {
+  transform: rotateX(90deg) translateZ(35px);
+}
+
+.cube-bottom {
+  transform: rotateX(-90deg) translateZ(35px);
+}
+
+/* CUBE CONTENT STYLING */
+.cube-content-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  height: 85%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  backface-visibility: visible;
+}
+
+.cube-top-content {
+  transform: translate(-50%, -50%);
+}
+
+.cube-bottom-content {
+  transform: translate(-50%, -50%);
+}
+
+.cube-top-label {
+  font-size: 20px;
+  color: #ffd400;
+  text-align: center;
+  text-shadow: 0 0 10px #ffd400;
+  animation: topLabelGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes topLabelGlow {
+  0% { 
+    opacity: 1;
+    text-shadow: 0 0 8px #ffd400;
+  }
+  100% { 
+    opacity: 1;
+    text-shadow: 0 0 15px #ffd400;
+  }
+}
+
+.cube-icon {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 6px #ffd400);
+  animation: iconGlow 3s ease-in-out infinite alternate;
+  margin-bottom: 2px;
+}
+
+.cube-label {
+  font-size: 6px;
+  font-weight: 800;
+  color: #ffd400;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 6px #ffd400;
+  margin-top: 1px;
+}
+
+.cube-label.small-label {
+  font-size: 5px;
+}
+
+.cube-text-multi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.cube-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffd400;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px #ffd400;
+}
+
+.cube-title-sm {
+  font-size: 9px;
+  font-weight: 900;
+  color: #ffd400;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.8px;
+  text-shadow: 
+    0 0 6px #ffd400,
+    0 0 12px rgba(255, 212, 0, 0.6);
+}
+
+.cube-subtitle {
+  font-size: 5.5px;
+  font-weight: 700;
+  color: #ffd400;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  text-shadow: 0 0 5px rgba(255, 212, 0, 0.8);
+}
+
+.cube-text {
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffd400;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px #ffd400;
+  animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+.cube-text.small-text {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+@keyframes textGlow {
+  0% { 
+    text-shadow: 
+      0 0 8px #ffd400,
+      0 0 15px rgba(255, 212, 0, 0.6);
+  }
+  100% { 
+    text-shadow: 
+      0 0 12px #ffd400,
+      0 0 20px rgba(255, 212, 0, 0.8);
+  }
+}
+
+@keyframes iconGlow {
+  0% { filter: drop-shadow(0 0 5px #ffd400); }
+  100% { filter: drop-shadow(0 0 15px #ffd400); }
+}
+
+/* CUBE POSITIONING */
+.cube-top {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0s;
+}
+
+.cube-top-left {
+  top: 20%;
+  left: 12%;
+  animation-delay: 1s;
+}
+
+.cube-top-right {
+  top: 20%;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+.cube-bottom-left {
+  bottom: 25%;
+  left: 12%;
+  animation-delay: 3s;
+}
+
+.cube-bottom-right {
+  bottom: 25%;
+  right: 12%;
+  animation-delay: 4s;
+}
+
+.cube-bottom-center {
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 5s;
+}
+
+@keyframes cubeFloat {
+  0%, 100% { 
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  50% { 
+    transform: translateY(-15px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes cubeRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* INDEPENDENT CUBE ROTATIONS */
+
+/* Bitcoin Cube - Slow Y-axis rotation */
+.cube-bitcoin .cube-3d {
+  animation: bitcoinRotate 20s linear infinite;
+}
+
+@keyframes bitcoinRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(0deg) rotateY(360deg); }
+}
+
+/* Blockchain Cube - X and Y axis rotation */
+.cube-blockchain .cube-3d {
+  animation: blockchainRotate 25s linear infinite;
+}
+
+@keyframes blockchainRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(0deg) rotateY(360deg); }
+}
+
+/* Ethereum Cube - Reverse Y-axis rotation */
+.cube-ethereum .cube-3d {
+  animation: ethereumRotate 22s linear infinite;
+}
+
+@keyframes ethereumRotate {
+  0% { transform: rotateX(0deg) rotateY(360deg); }
+  100% { transform: rotateX(0deg) rotateY(0deg); }
+}
+
+/* Smart Contract Cube - Z and Y rotation */
+.cube-contract .cube-3d {
+  animation: contractRotate 28s linear infinite;
+}
+
+@keyframes contractRotate {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateY(360deg) rotateZ(0deg); }
+}
+
+/* Layers Cube - Diagonal rotation */
+.cube-layers .cube-3d {
+  animation: layersRotate 24s linear infinite;
+}
+
+@keyframes layersRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+/* Wallet Cube - Y and X alternating */
+.cube-wallet .cube-3d {
+  animation: walletRotate 30s linear infinite;
+}
+
+@keyframes walletRotate {
+  0% { transform: rotateY(0deg) rotateX(0deg); }
+  100% { transform: rotateY(360deg) rotateX(0deg); }
+}
+
+/* MAIN CENTRAL CUBE */
+.main-glass-cube {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  z-index: 15;
+  animation: mainCubeFloat 7s ease-in-out infinite;
+}
+
+.main-cube-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: mainCubeRotate 35s linear infinite;
+}
+
+.main-cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  border: 3px solid #ffd400;
+  box-shadow: 
+    0 0 30px rgba(255, 212, 0, 0.6),
+    inset 0 0 30px rgba(255, 212, 0, 0.15);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  backface-visibility: visible;
+  box-sizing: border-box;
+}
+
+/* Proper closed cube geometry for main cube (160px) */
+.main-cube-front {
+  transform: rotateY(0deg) translateZ(80px);
+}
+
+.main-cube-back {
+  transform: rotateY(180deg) translateZ(80px);
+}
+
+.main-cube-right {
+  transform: rotateY(90deg) translateZ(80px);
+}
+
+.main-cube-left {
+  transform: rotateY(-90deg) translateZ(80px);
+}
+
+.main-cube-top {
+  transform: rotateX(90deg) translateZ(80px);
+}
+
+.main-cube-bottom {
+  transform: rotateX(-90deg) translateZ(80px);
+}
+
+/* MAIN BRANDING */
+.main-branding {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+  width: 100%;
+}
+
+.side-branding {
+  transform: translate(-50%, -50%) rotateY(0deg);
+}
+
+.main-ts-logo {
+  font-size: 42px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -4px;
+  color: #ffd400;
+  text-shadow: 
+    0 0 15px #ffd400,
+    0 0 30px rgba(255, 212, 0, 0.8),
+    0 0 50px rgba(255, 212, 0, 0.5);
+  animation: logoGlow 4s ease-in-out infinite alternate;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.main-company-name {
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 4px 0;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.main-tagline {
+  font-size: 6px;
+  font-weight: 600;
+  color: #ffd400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(255, 212, 0, 0.8);
+}
+
+.main-tech-label {
+  font-size: 5px;
+  font-weight: 700;
+  color: #ffd400;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(255, 212, 0, 0.6);
+}
+
+/* Main Cube Top Face */
+.main-top-branding {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.main-top-logo {
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -3px;
+  color: #ffd400;
+  text-shadow: 
+    0 0 12px #ffd400,
+    0 0 25px rgba(255, 212, 0, 0.8);
+  animation: logoGlow 4s ease-in-out infinite alternate;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.main-top-text {
+  font-size: 8px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.main-top-circuit {
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffd400, transparent);
+  margin: 5px auto 0;
+  box-shadow: 0 0 5px #ffd400;
+}
+
+/* Main Cube Bottom Face */
+.main-bottom-branding {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.main-bottom-branding .cube-icon {
+  width: 35px;
+  height: 35px;
+  margin-bottom: 3px;
+}
+
+.main-bottom-text {
+  font-size: 8px;
+  font-weight: 900;
+  color: #ffd400;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #ffd400;
+}
+
+.main-bottom-tagline {
+  font-size: 5px;
+  font-weight: 700;
+  color: #ffd400;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+  text-shadow: 0 0 6px rgba(255, 212, 0, 0.8);
+}
+
+/* Side Face Branding */
+.main-ts-logo-small {
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -3px;
+  color: #ffd400;
+  text-shadow: 
+    0 0 12px #ffd400,
+    0 0 25px rgba(255, 212, 0, 0.8);
+  animation: logoGlow 4s ease-in-out infinite alternate;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.main-company-name-small {
+  font-size: 9px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 3px 0;
+  letter-spacing: 0.8px;
+  line-height: 1.3;
+  text-shadow: 0 0 7px rgba(255, 255, 255, 0.5);
+}
+
+.main-tagline-small {
+  font-size: 5.5px;
+  font-weight: 600;
+  color: #ffd400;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-shadow: 0 0 7px rgba(255, 212, 0, 0.8);
+  display: inline-block;
+}
+
+@keyframes logoGlow {
+  0% { 
+    text-shadow: 
+      0 0 20px #ffd400,
+      0 0 40px rgba(255, 212, 0, 0.8);
+  }
+  100% { 
+    text-shadow: 
+      0 0 30px #ffd400,
+      0 0 60px rgba(255, 212, 0, 1),
+      0 0 80px rgba(255, 212, 0, 0.8);
+  }
+}
+
+@keyframes mainCubeFloat {
+  0%, 100% { 
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% { 
+    transform: translate(-50%, -50%) translateY(-10px);
+  }
+}
+
+@keyframes mainCubeRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(0deg) rotateY(360deg); }
+}
+
+/* BOTTOM PLATFORM */
+.bottom-platform {
+  position: absolute;
+  width: 75%;
+  height: 120px;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.platform-ring {
+  position: absolute;
+  border: 2px solid #ffd400;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px rgba(255, 212, 0, 0.5),
+    inset 0 0 20px rgba(255, 212, 0, 0.3);
+  transform: perspective(500px) rotateX(70deg);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+
+.ring-1 {
+  width: 100%;
+  height: 50px;
+  animation-delay: 0s;
+}
+
+.ring-2 {
+  width: 80%;
+  height: 40px;
+  animation-delay: 1s;
+}
+
+.ring-3 {
+  width: 60%;
+  height: 30px;
+  animation-delay: 2s;
+}
+
+.ring-4 {
+  width: 40%;
+  height: 20px;
+  animation-delay: 3s;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: perspective(500px) rotateX(70deg) scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: perspective(500px) rotateX(70deg) scale(1.02);
+  }
+}
+
+.platform-glow-center {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 0, 0.6), transparent 70%);
+  filter: blur(30px);
+  animation: centerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes centerGlow {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .blockchain-scene {
+    max-width: 550px;
+    height: 400px;
+  }
+
+  .main-glass-cube {
+    width: 140px;
+    height: 140px;
+  }
+
+  .main-cube-front { transform: translateZ(70px); }
+  .main-cube-back { transform: translateZ(-70px) rotateY(180deg); }
+  .main-cube-top { transform: rotateX(90deg) translateZ(70px); }
+  .main-cube-bottom { transform: rotateX(-90deg) translateZ(70px); }
+  .main-cube-left { transform: rotateY(-90deg) translateZ(70px); }
+  .main-cube-right { transform: rotateY(90deg) translateZ(70px); }
+
+  .main-ts-logo {
+    font-size: 38px;
+  }
+
+  .main-company-name {
+    font-size: 11px;
+  }
+
+  .main-tagline {
+    font-size: 5.5px;
+  }
+
+  .glass-cube.small {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cube-front { transform: translateZ(30px); }
+  .cube-back { transform: translateZ(-30px) rotateY(180deg); }
+  .cube-top { transform: rotateX(90deg) translateZ(30px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(30px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(30px); }
+  .cube-right { transform: rotateY(90deg) translateZ(30px); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .blockchain-scene {
+    height: 380px;
+    max-width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .main-glass-cube {
+    width: 100px;
+    height: 100px;
+  }
+
+  .main-cube-front { transform: translateZ(50px); }
+  .main-cube-back { transform: translateZ(-50px) rotateY(180deg); }
+  .main-cube-front { transform: rotateY(0deg) translateZ(50px); }
+  .main-cube-back { transform: rotateY(180deg) translateZ(50px); }
+  .main-cube-right { transform: rotateY(90deg) translateZ(50px); }
+  .main-cube-left { transform: rotateY(-90deg) translateZ(50px); }
+  .main-cube-top { transform: rotateX(90deg) translateZ(50px); }
+  .main-cube-bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+  .main-ts-logo {
+    font-size: 28px;
+    letter-spacing: -3px;
+  }
+
+  .main-company-name {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .main-tagline {
+    font-size: 4.5px;
+    letter-spacing: 1.2px;
+  }
+
+  .main-ts-logo-small {
+    font-size: 20px;
+    letter-spacing: -2px;
+  }
+
+  .main-company-name-small {
+    font-size: 7px;
+  }
+
+  .main-tagline-small {
+    font-size: 4px;
+  }
+
+  .main-top-logo {
+    font-size: 22px;
+  }
+
+  .main-top-text {
+    font-size: 6px;
+  }
+
+  .main-bottom-branding .cube-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .main-bottom-text {
+    font-size: 6px;
+  }
+
+  .main-bottom-tagline {
+    font-size: 4px;
+  }
+
+  .glass-cube.small {
+    width: 45px;
+    height: 45px;
+  }
+
+  .cube-front { transform: rotateY(0deg) translateZ(22.5px); }
+  .cube-back { transform: rotateY(180deg) translateZ(22.5px); }
+  .cube-right { transform: rotateY(90deg) translateZ(22.5px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(22.5px); }
+  .cube-top { transform: rotateX(90deg) translateZ(22.5px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(22.5px); }
+
+  .cube-content-container {
+    width: 88%;
+    height: 88%;
+  }
+
+  .cube-icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 1px;
+  }
+
+  .cube-label {
+    font-size: 4.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .cube-title {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .cube-title-sm {
+    font-size: 6.5px;
+  }
+
+  .cube-subtitle {
+    font-size: 4px;
+  }
+
+  .cube-text {
+    font-size: 6px;
+  }
+
+  .cube-text.small-text {
+    font-size: 5px;
+  }
+
+  .cube-top-label {
+    font-size: 14px;
+  }
+
+  /* Adjust cube positions for mobile - keep within screen */
+  .cube-top {
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cube-top-left {
+    top: 20%;
+    left: 12%;
+  }
+
+  .cube-top-right {
+    top: 20%;
+    right: 12%;
+  }
+
+  .cube-bottom-left {
+    bottom: 24%;
+    left: 12%;
+  }
+
+  .cube-bottom-right {
+    bottom: 24%;
+    right: 12%;
+  }
+
+  .cube-bottom-center {
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .connection-network {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+
+  .bottom-platform {
+    width: 80%;
+    height: 100px;
+    bottom: 6%;
+  }
+
+  .platform-ring {
+    border-width: 1.5px;
+  }
+
+  .ring-1 {
+    height: 42px;
+  }
+
+  .ring-2 {
+    height: 34px;
+  }
+
+  .ring-3 {
+    height: 26px;
+  }
+
+  .ring-4 {
+    height: 18px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 430px) {
+  .blockchain-scene {
+    height: 350px;
+    padding: 0 8px;
+  }
+
+  .main-glass-cube {
+    width: 90px;
+    height: 90px;
+  }
+
+  .main-cube-front { transform: rotateY(0deg) translateZ(45px); }
+  .main-cube-back { transform: rotateY(180deg) translateZ(45px); }
+  .main-cube-right { transform: rotateY(90deg) translateZ(45px); }
+  .main-cube-left { transform: rotateY(-90deg) translateZ(45px); }
+  .main-cube-top { transform: rotateX(90deg) translateZ(45px); }
+  .main-cube-bottom { transform: rotateX(-90deg) translateZ(45px); }
+
+  .main-ts-logo {
+    font-size: 24px;
+    letter-spacing: -2px;
+  }
+
+  .main-company-name {
+    font-size: 8px;
+  }
+
+  .main-tagline {
+    font-size: 4px;
+  }
+
+  .main-ts-logo-small {
+    font-size: 18px;
+    letter-spacing: -1.5px;
+  }
+
+  .main-company-name-small {
+    font-size: 6px;
+  }
+
+  .main-tagline-small {
+    font-size: 3.5px;
+  }
+
+  .main-top-logo {
+    font-size: 20px;
+  }
+
+  .main-top-text {
+    font-size: 5.5px;
+  }
+
+  .main-bottom-branding .cube-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .main-bottom-text {
+    font-size: 5.5px;
+  }
+
+  .main-bottom-tagline {
+    font-size: 3.5px;
+  }
+
+  .glass-cube.small {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cube-front { transform: rotateY(0deg) translateZ(20px); }
+  .cube-back { transform: rotateY(180deg) translateZ(20px); }
+  .cube-right { transform: rotateY(90deg) translateZ(20px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(20px); }
+  .cube-top { transform: rotateX(90deg) translateZ(20px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(20px); }
+
+  .cube-content-container {
+    width: 90%;
+    height: 90%;
+  }
+
+  .cube-icon {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 1px;
+  }
+
+  .cube-label {
+    font-size: 4px;
+  }
+
+  .cube-title {
+    font-size: 7px;
+  }
+
+  .cube-title-sm {
+    font-size: 5.5px;
+  }
+
+  .cube-subtitle {
+    font-size: 3.5px;
+  }
+
+  .cube-text {
+    font-size: 5.5px;
+  }
+
+  .cube-text.small-text {
+    font-size: 4.5px;
+  }
+
+  .cube-top-label {
+    font-size: 12px;
+  }
+
+  .cube-top {
+    top: 4%;
+  }
+
+  .cube-top-left {
+    top: 18%;
+    left: 10%;
+  }
+
+  .cube-top-right {
+    top: 18%;
+    right: 10%;
+  }
+
+  .cube-bottom-left {
+    bottom: 24%;
+    left: 10%;
+  }
+
+  .cube-bottom-right {
+    bottom: 24%;
+    right: 10%;
+  }
+
+  .cube-bottom-center {
+    bottom: 7%;
+  }
+
+  .connection-network {
+    transform: scale(0.75);
+  }
+
+  .bottom-platform {
+    width: 85%;
+    height: 85px;
+    bottom: 5%;
+  }
+
+  .ring-1 {
+    height: 38px;
+  }
+
+  .ring-2 {
+    height: 30px;
+  }
+
+  .ring-3 {
+    height: 22px;
+  }
+
+  .ring-4 {
+    height: 16px;
+  }
+}
+
+@media (max-width: 375px) {
+  .blockchain-scene {
+    height: 330px;
+    padding: 0 6px;
+  }
+
+  .main-glass-cube {
+    width: 80px;
+    height: 80px;
+  }
+
+  .main-cube-front { transform: rotateY(0deg) translateZ(40px); }
+  .main-cube-back { transform: rotateY(180deg) translateZ(40px); }
+  .main-cube-right { transform: rotateY(90deg) translateZ(40px); }
+  .main-cube-left { transform: rotateY(-90deg) translateZ(40px); }
+  .main-cube-top { transform: rotateX(90deg) translateZ(40px); }
+  .main-cube-bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+  .main-ts-logo {
+    font-size: 22px;
+  }
+
+  .main-company-name {
+    font-size: 7px;
+  }
+
+  .main-tagline {
+    font-size: 3.5px;
+  }
+
+  .main-ts-logo-small {
+    font-size: 16px;
+  }
+
+  .main-company-name-small {
+    font-size: 5.5px;
+  }
+
+  .main-tagline-small {
+    font-size: 3px;
+  }
+
+  .main-top-logo {
+    font-size: 18px;
+  }
+
+  .main-top-text {
+    font-size: 5px;
+  }
+
+  .main-bottom-branding .cube-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .main-bottom-text {
+    font-size: 5px;
+  }
+
+  .main-bottom-tagline {
+    font-size: 3px;
+  }
+
+  .glass-cube.small {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cube-front { transform: rotateY(0deg) translateZ(18px); }
+  .cube-back { transform: rotateY(180deg) translateZ(18px); }
+  .cube-right { transform: rotateY(90deg) translateZ(18px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(18px); }
+  .cube-top { transform: rotateX(90deg) translateZ(18px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(18px); }
+
+  .cube-content-container {
+    width: 90%;
+    height: 90%;
+  }
+
+  .cube-icon {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 0.5px;
+  }
+
+  .cube-label {
+    font-size: 3.5px;
+  }
+
+  .cube-title {
+    font-size: 6px;
+  }
+
+  .cube-title-sm {
+    font-size: 5px;
+  }
+
+  .cube-subtitle {
+    font-size: 3px;
+  }
+
+  .cube-text {
+    font-size: 5px;
+  }
+
+  .cube-text.small-text {
+    font-size: 4px;
+  }
+
+  .cube-top-label {
+    font-size: 11px;
+  }
+
+  .cube-top-left {
+    left: 8%;
+  }
+
+  .cube-top-right {
+    right: 8%;
+  }
+
+  .cube-bottom-left {
+    left: 8%;
+  }
+
+  .cube-bottom-right {
+    right: 8%;
+  }
+
+  .connection-network {
+    transform: scale(0.7);
+  }
+
+  .bottom-platform {
+    width: 88%;
+    height: 75px;
+  }
+
+  .ring-1 {
+    height: 34px;
+  }
+
+  .ring-2 {
+    height: 27px;
+  }
+
+  .ring-3 {
+    height: 20px;
+  }
+
+  .ring-4 {
+    height: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  .blockchain-scene {
+    height: 310px;
+    padding: 0 5px;
+  }
+
+  .main-glass-cube {
+    width: 72px;
+    height: 72px;
+  }
+
+  .main-cube-front { transform: rotateY(0deg) translateZ(36px); }
+  .main-cube-back { transform: rotateY(180deg) translateZ(36px); }
+  .main-cube-right { transform: rotateY(90deg) translateZ(36px); }
+  .main-cube-left { transform: rotateY(-90deg) translateZ(36px); }
+  .main-cube-top { transform: rotateX(90deg) translateZ(36px); }
+  .main-cube-bottom { transform: rotateX(-90deg) translateZ(36px); }
+
+  .main-ts-logo {
+    font-size: 20px;
+    letter-spacing: -2px;
+  }
+
+  .main-company-name {
+    font-size: 6.5px;
+  }
+
+  .main-tagline {
+    font-size: 3px;
+    letter-spacing: 0.8px;
+  }
+
+  .main-ts-logo-small {
+    font-size: 15px;
+    letter-spacing: -1.5px;
+  }
+
+  .main-company-name-small {
+    font-size: 5px;
+  }
+
+  .main-tagline-small {
+    font-size: 2.8px;
+    letter-spacing: 0.8px;
+  }
+
+  .main-top-logo {
+    font-size: 16px;
+  }
+
+  .main-top-text {
+    font-size: 4.5px;
+  }
+
+  .main-bottom-branding .cube-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .main-bottom-text {
+    font-size: 4.5px;
+  }
+
+  .main-bottom-tagline {
+    font-size: 2.8px;
+  }
+
+  .glass-cube.small {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cube-front { transform: translateZ(16px); }
+  .cube-front { transform: rotateY(0deg) translateZ(16px); }
+  .cube-back { transform: rotateY(180deg) translateZ(16px); }
+  .cube-right { transform: rotateY(90deg) translateZ(16px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(16px); }
+  .cube-top { transform: rotateX(90deg) translateZ(16px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(16px); }
+
+  .cube-content-container {
+    width: 90%;
+    height: 90%;
+  }
+
+  .cube-icon {
+    width: 16px;
+    height: 16px;
+    margin-bottom: 0.5px;
+  }
+
+  .cube-label {
+    font-size: 3px;
+  }
+
+  .cube-title {
+    font-size: 5.5px;
+  }
+
+  .cube-title-sm {
+    font-size: 4.5px;
+  }
+
+  .cube-subtitle {
+    font-size: 2.8px;
+  }
+
+  .cube-text {
+    font-size: 4.5px;
+  }
+
+  .cube-text.small-text {
+    font-size: 3.5px;
+  }
+
+  .cube-top-label {
+    font-size: 10px;
+  }
+
+  .cube-top {
+    top: 3%;
+  }
+
+  .cube-top-left {
+    top: 17%;
+    left: 7%;
+  }
+
+  .cube-top-right {
+    top: 17%;
+    right: 7%;
+  }
+
+  .cube-bottom-left {
+    bottom: 23%;
+    left: 7%;
+  }
+
+  .cube-bottom-right {
+    bottom: 23%;
+    right: 7%;
+  }
+
+  .cube-bottom-center {
+    bottom: 6%;
+  }
+
+  .connection-network {
+    transform: scale(0.65);
+    opacity: 0.3;
+  }
+
+  .bottom-platform {
+    width: 90%;
+    height: 68px;
+    bottom: 4%;
+  }
+
+  .platform-ring {
+    border-width: 1px;
+  }
+
+  .ring-1 {
+    height: 30px;
+  }
+
+  .ring-2 {
+    height: 24px;
+  }
+
+  .ring-3 {
+    height: 18px;
+  }
+
+  .ring-4 {
+    height: 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .blockchain-scene *,
+  .blockchain-scene *::before,
+  .blockchain-scene *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

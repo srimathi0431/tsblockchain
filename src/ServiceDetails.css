@@ -1,0 +1,175 @@
+.service-details-page {
+  min-height: 100vh;
+  padding: 46px 5%;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 200, 0, .08),
+      transparent 35%
+    ),
+    #050505;
+}
+
+.service-details-container {
+  max-width: 770px;
+  margin: auto;
+  animation: servicesFadeUp .7s ease both;
+}
+
+.service-back {
+  display: inline-block;
+  color: #ffd000;
+  text-decoration: none;
+  font-size: 9px;
+  margin-bottom: 28px;
+}
+
+.service-detail-label {
+  display: block;
+  color: #ffd000;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 14px;
+}
+
+.service-detail-icon h2 {
+  font-size: 11px;
+  color: #ffd000;
+}
+
+.service-details-container > h1 {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 900;
+  margin: 11px 0;
+}
+
+.service-detail-description {
+  max-width: 560px;
+  color: #ccc;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.service-detail-line {
+  width: 63px;
+  height: 2px;
+  background: #ffd000;
+  margin: 25px 0;
+  box-shadow: 0 0 8px #ffd000;
+}
+
+.service-features-heading {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.service-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.service-feature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  color: #eee;
+  background: rgba(255, 200, 0, .04);
+  border: 1px solid rgba(255, 200, 0, .35);
+  border-radius: 8px;
+  transition: .3s ease;
+  font-size: 9px;
+}
+
+.service-feature:hover {
+  border-color: #ffd000;
+  transform: translateX(4px);
+}
+
+.service-feature span {
+  color: #ffd000;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.service-detail-cta {
+  margin-top: 35px;
+  padding: 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #ffd000;
+  border-radius: 11px;
+  background: rgba(255, 200, 0, .06);
+}
+
+.service-detail-cta h2 {
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+
+.service-detail-cta p {
+  color: #ccc;
+  margin: 0;
+  line-height: 1.5;
+  font-size: 9px;
+}
+
+.service-detail-cta a {
+  padding: 9px 17px;
+  background: #ffd000;
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 30px;
+  font-size: 10px;
+}
+
+.service-not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #050505;
+  color: white;
+}
+
+.service-not-found a {
+  color: #ffd000;
+}
+
+@media (max-width: 600px) {
+  .service-details-page {
+    padding: 35px 17px;
+  }
+
+  .service-detail-description {
+    font-size: 14px;
+  }
+
+  .service-features-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .service-feature {
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .service-detail-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .service-detail-cta h2 {
+    font-size: 20px;
+  }
+}

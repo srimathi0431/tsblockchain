@@ -1,0 +1,489 @@
+/* =====================================
+   WEB3 SECTION
+===================================== */
+
+.web3-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 4% 100px;
+  background: 
+    radial-gradient(ellipse at 25% 25%, rgba(255, 185, 0, 0.06), transparent 50%),
+    radial-gradient(ellipse at 75% 75%, rgba(255, 160, 0, 0.04), transparent 50%),
+    #000000;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.web3-section.in-home {
+  padding: 60px 4% 80px;
+  min-height: auto;
+}
+
+.web3-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.web3-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.web3-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px;
+  border: 1px solid #ffc400;
+  border-radius: 40px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 196, 0, 0.1),
+    rgba(0, 0, 0, 0.7)
+  );
+  box-shadow:
+    0 0 15px rgba(255, 196, 0, 0.15),
+    inset 0 0 10px rgba(255, 196, 0, 0.05);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  color: #ffc400;
+}
+
+.web3-heading h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(38px, 3.8vw, 58px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+}
+
+.web3-heading h1 span {
+  color: #ffc400;
+  background: linear-gradient(
+    90deg,
+    #ffca05,
+    #ffad00,
+    #ffe16a
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.web3-heading > p {
+  margin: 15px 0 0;
+  color: #d0d0d0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heading-underline {
+  width: 85px;
+  height: 4px;
+  margin: 25px auto 0;
+  background: #ffc400;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #ffc400;
+}
+
+/* =====================================
+   PROCESS TIMELINE - 50% SMALLER
+===================================== */
+
+.web3-process-timeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto 50px;
+  padding: 30px 20px;
+}
+
+.process-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Simple clean line between icons */
+.process-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: calc(50% + 30px);
+  width: calc(100% - 40px);
+  height: 2px;
+  background: #ffc400;
+  z-index: -1;
+}
+
+.step-icon-wrapper {
+  margin-bottom: 12px;
+}
+
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #ffc400;
+  color: #ffc400;
+  box-shadow: 0 5px 15px rgba(255, 196, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.step-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.process-step:hover .step-icon {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(255, 196, 0, 0.5);
+}
+
+.process-step h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.process-step p {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* =====================================
+   CTA SECTION - 50% SMALLER
+===================================== */
+
+.web3-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 25px 35px;
+  background: 
+    linear-gradient(135deg, rgba(255, 196, 0, 0.12), rgba(0, 0, 0, 0.9)),
+    rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffc400;
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 30px rgba(255, 196, 0, 0.2),
+    inset 0 0 20px rgba(255, 196, 0, 0.08);
+}
+
+.cta-content h2 {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  font-style: italic;
+  color: #ffffff;
+}
+
+.cta-content p {
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 350px;
+}
+
+.cta-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ffc400, #ffad00);
+  border: none;
+  border-radius: 30px;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(255, 196, 0, 0.4);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 196, 0, 0.6);
+}
+
+.cta-button .arrow {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+  .web3-section {
+    padding: 60px 3% 80px;
+  }
+
+  .web3-section.in-home {
+    padding: 50px 3% 60px;
+  }
+
+  .web3-process-timeline {
+    flex-wrap: wrap;
+    gap: 40px 20px;
+  }
+
+  .process-step {
+    flex: 0 0 calc(33.333% - 15px);
+  }
+
+  .timeline-line {
+    display: none;
+  }
+
+  .web3-cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 40px;
+  }
+
+  .cta-content p {
+    max-width: 100%;
+  }
+}
+
+/* =====================================
+   MOBILE - 50% SMALLER
+===================================== */
+
+@media (max-width: 768px) {
+  .web3-section {
+    min-height: auto;
+    padding: 30px 16px 40px;
+  }
+
+  .web3-section.in-home {
+    padding: 30px 16px 40px;
+  }
+
+  .web3-heading {
+    margin-bottom: 30px;
+  }
+
+  .web3-label {
+    padding: 5px 14px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .web3-heading h1 {
+    margin: 12px 0 8px;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+  }
+
+  .web3-heading > p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .heading-underline {
+    width: 50px;
+    height: 2px;
+    margin-top: 15px;
+  }
+
+  /* Process Timeline Mobile - Clean Vertical - 50% Smaller */
+  .web3-process-timeline {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 15px;
+    margin-bottom: 30px;
+  }
+
+  .process-step {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* Simple vertical line - 50% smaller */
+  .process-step:not(:last-child)::after {
+    top: 40px;
+    left: 18px;
+    width: 1.5px;
+    height: calc(100% + 10px);
+    background: #ffc400;
+  }
+
+  .step-icon-wrapper {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .step-icon {
+    width: 35px;
+    height: 35px;
+    border-width: 2px;
+  }
+
+  .step-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .process-step h3 {
+    font-size: 11px;
+    margin-bottom: 4px;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+    font-weight: 700;
+  }
+
+  .process-step p {
+    font-size: 9px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* CTA Mobile - 50% Smaller */
+  .web3-cta {
+    flex-direction: column;
+    padding: 15px;
+    border-radius: 12px;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .cta-content p {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .cta-button {
+    padding: 8px 16px;
+    font-size: 8px;
+    gap: 6px;
+    border-radius: 20px;
+  }
+
+  .cta-button .arrow {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .web3-heading h1 {
+    font-size: 20px;
+  }
+
+  .web3-heading > p {
+    font-size: 11px;
+  }
+
+  .web3-service-card h3 {
+    font-size: 13px;
+  }
+
+  .web3-service-card p {
+    font-size: 10px;
+  }
+
+  .cta-content h2 {
+    font-size: 15px;
+  }
+
+  .cta-button {
+    padding: 9px 18px;
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
